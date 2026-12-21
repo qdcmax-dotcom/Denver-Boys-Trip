@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trip Planner</title>
+<meta name="theme-color" content="#12343b">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="demo-banner" hidden>Demo mode: nothing is shared yet. Data stays in this browser until the database is connected.</div>
+
+<main id="landing" hidden>
+  <div class="landing-card">
+    <p class="eyebrow">Group trip planner</p>
+    <h1>Plan it together.</h1>
+    <p class="muted">One place for the chat, the plan, the to-dos, the stay and everyone's ideas.</p>
+    <form id="join-form" hidden>
+      <p class="muted" id="join-intro">You've been invited to a trip. What should the group call you?</p>
+      <label>Your name<input name="me" required maxlength="30" autocomplete="given-name"></label>
+      <button class="btn primary">Join the trip</button>
+    </form>
+    <div id="start-forms">
+      <form id="create-form">
+        <h2>Start a trip</h2>
+        <label>Trip name<input name="trip" required maxlength="60" placeholder="Summer getaway"></label>
+        <label>Your name<input name="me" required maxlength="30" autocomplete="given-name"></label>
+        <button class="btn primary">Create trip</button>
+      </form>
+      <form id="code-form">
+        <h2>Have a code?</h2>
+        <label>Trip code<input name="code" required maxlength="20" autocapitalize="characters" autocomplete="off"></label>
+        <label>Your name<input name="me" required maxlength="30" autocomplete="given-name"></label>
+        <button class="btn">Join</button>
+      </form>
+    </div>
+    <p id="landing-error" class="error" role="alert"></p>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header class="top">
+    <div>
+      <p class="eyebrow" id="hd-dates"></p>
+      <h1 id="hd-name">Trip</h1>
+    </div>
+    <button class="btn small" data-action="share">Invite friends</button>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button data-tab="home" class="on">Home</button>
+    <button data-tab="chat">Chat<span class="badge" id="chat-badge" hidden></span></button>
+    <button data-tab="itinerary">Plan</button>
+    <button data-tab="todos">To-dos</button>
+    <button data-tab="stays">Stay</button>
+    <button data-tab="ideas">Ideas</button>
+  </nav>
+
+  <section id="tab-home" class="tab"></section>
+
+  <section id="tab-chat" class="tab" hidden>
+    <div id="chat-list" class="chat-list" aria-live="polite"></div>
+    <form id="chat-form" class="chat-form">
+      <input name="text" placeholder="Message the group" maxlength="1000" autocomplete="off" aria-label="Message">
+      <button class="btn primary">Send</button>
+    </form>
+  </section>
+
+  <section id="tab-itinerary" class="tab" hidden>
+    <div class="section-head"><h2>Itinerary</h2><button class="btn primary small" data-action="add-itinerary">Add plan</button></div>
+    <div id="itinerary-list"></div>
+  </section>
+
+  <section id="tab-todos" class="tab" hidden>
+    <div class="section-head"><h2>To-dos</h2></div>
+    <form id="todo-form" class="inline-form">
+      <input name="text" placeholder="Add a to-do" maxlength="200" required aria-label="New to-do">
+      <button class="btn primary">Add</button>
+    </form>
+    <div id="todos-list"></div>
+  </section>
+
+  <section id="tab-stays" class="tab" hidden>
+    <div class="section-head"><h2>Where we're staying</h2><button class="btn primary small" data-action="add-stays">Add stay</button></div>
+    <div id="stays-list"></div>
+  </section>
+
+  <section id="tab-ideas" class="tab" hidden>
+    <div class="section-head"><h2>Ideas &amp; suggestions</h2><button class="btn primary small" data-action="add-ideas">Suggest</button></div>
+    <p class="muted">Vote for what you want to do. Most-wanted rises to the top.</p>
+    <div id="ideas-list"></div>
+  </section>
+</div>
+
+<dialog id="modal">
+  <form method="dialog" id="modal-form">
+    <h2 id="modal-title"></h2>
+    <div id="modal-fields"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-action="close-modal">Cancel</button>
+      <button class="btn primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
